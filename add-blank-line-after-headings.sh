@@ -1,6 +1,7 @@
 # This script updates .adoc files passed in o add a blank line after a "=" heading
 # This was generated with the help of ChatGPT
 # This accepts the input of which files to check and update
+# Known limitation: This does NOT check recursively in assembly subdirectories. Ensure you run it on subdirectories as well.
 
 #!/usr/bin/env bash
 set -euo pipefail
@@ -39,4 +40,3 @@ for file in "$@"; do
     echo "Unchanged: $file"
   fi
 done
-
