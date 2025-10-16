@@ -2,8 +2,22 @@
 
 These basic scripts were created with the help of ChatGPT. They may not be very robust, but should be enough to get the majority of files updated as necessary. These were generated for the OCP docs team, because our testing of the official CCS ToolX script, link:https://github.com/rolfedh/aditi[aditi] was not functioning properly for us.
 
-add-blank-line-after-headings.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after headings (`=`).
+link:https://github.com/bergerhoffer/dita-migration-scripts/blob/main/add-blank-line-after-headings.sh[add-blank-line-after-headings.sh]:: This script updates AsciiDoc (.adoc) files to add a blank line after headings (`=`).
++
+Pass in the files or directories to run on, for example:
++
+----
+$ add-blank-line-after-headings.sh test.adoc a*.adoc
+----
++
+WARNING: There is a known limitation where the script does not recursively update subdirectories. Be sure to run the script on any subdirectories as well.
 
-add-blank-line-after-includes.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after include statements (`include::`).
-
-Both scripts have a known limitation where they don't recursively update subdirectories, so just be sure to run them on any subdirectories as well.
+link:add-blank-line-after-includes.sh[add-blank-line-after-includes.sh]:: This script updates AsciiDoc (.adoc) files to add a blank line after include statements (`include::`).
++
+Pass in the files or directories to run on, for example:
++
+----
+$ add-blank-line-after-headings.sh directory/*
+----
++
+WARNING: There is a known limitation where the script does not recursively update subdirectories. Be sure to run the script on any subdirectories as well.

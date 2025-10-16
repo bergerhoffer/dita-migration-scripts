@@ -1,15 +1,10 @@
+#!/usr/bin/env bash
 # This script updates .adoc files passed in o add a blank line after a "=" heading
 # This was generated with the help of ChatGPT
 # This accepts the input of which files to check and update
 # Known limitation: This does NOT check recursively in assembly subdirectories. Ensure you run it on subdirectories as well.
 
-#!/usr/bin/env bash
 set -euo pipefail
-
-# Usage:
-#   ./insert-blank-after-headings.sh file1.adoc file2.adoc ...
-# Example with find:
-#   find . -name "*.adoc" -print0 | xargs -0 ./insert-blank-after-headings.sh
 
 if [ $# -eq 0 ]; then
   echo "Usage: $0 file1.adoc [file2.adoc ...]" >&2
