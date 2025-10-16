@@ -2,6 +2,6 @@
 
 These basic scripts were created with the help of ChatGPT. They may not be very robust, but should be enough to get the majority of files updated as necessary. These were generated for the OCP docs team, because our testing of the official CCS ToolX script, link:https://github.com/rolfedh/aditi[aditi] was not functioning properly for us.
 
-add-blank-line-after-headings.sh:: This script updates AsciiDoc files to add a blank line after headings (`=`).
+add-blank-line-after-headings.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after headings (`=`).
 
 add-blank-line-after-includes.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after include statements (`include::`).
