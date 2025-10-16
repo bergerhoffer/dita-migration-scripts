@@ -1,13 +1,18 @@
+#!/usr/bin/env bash
 # This script updates .adoc files passed in to add a blank line after an "include:" statement
 # This was generated with the help of ChatGPT
 # This accepts the input of which files to check and update
 # Known limitation: This does NOT check recursively in assembly subdirectories. Ensure you run it on subdirectories as well.
 
-#!/usr/bin/env bash
 set -euo pipefail
 shopt -s nullglob
 
 files=()
+
+if [ $# -eq 0 ]; then
+  echo "Usage: $0 file1.adoc [file2.adoc ...]" >&2
+  exit 1
+fi
 
 # Gather files from args or find all .adoc
 if [ "$#" -gt 0 ]; then
