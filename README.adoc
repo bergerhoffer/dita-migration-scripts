@@ -5,3 +5,5 @@ These basic scripts were created with the help of ChatGPT. They may not be very 
 add-blank-line-after-headings.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after headings (`=`).
 
 add-blank-line-after-includes.sh:: This script updates AsciiDoc (.adoc) files to add a blank line after include statements (`include::`).
+
+Both scripts have a known limitation where they don't recursively update subdirectories, so just be sure to run them on any subdirectories as well.

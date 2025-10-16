@@ -1,7 +1,7 @@
 # This script updates .adoc files passed in to add a blank line after an "include:" statement
 # This was generated with the help of ChatGPT
 # This accepts the input of which files to check and update
-
+# Known limitation: This does NOT check recursively in assembly subdirectories. Ensure you run it on subdirectories as well.
 
 #!/usr/bin/env bash
 set -euo pipefail
@@ -71,4 +71,3 @@ for file in "${files[@]}"; do
     rm "$tmpfile"
   fi
 done
-
