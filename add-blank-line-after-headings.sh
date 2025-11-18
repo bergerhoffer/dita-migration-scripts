@@ -18,13 +18,14 @@ for file in "$@"; do
 
   # Use perl to do the transformation on the whole file (safer for newline handling).
   # Explanation of the regex:
-  #  - ^([=]+[ \t]*[^=\s].*?)  : a line that begins with one or more '=', optional spaces,
+  #  - ^(=[ \t]*[^=\s].*?)    : a line that begins with exactly one '=', optional spaces,
   #                              then at least one non-'=' non-space character (title text)
   #  - \r?\n                  : the newline after that title line (supports CRLF)
   #  - (?=[ \t]*\S)           : lookahead asserts the next line contains a non-space character
   #                              (i.e., next line is not empty / not only whitespace)
   # The replacement inserts an extra "\n" (blank line) between the title and the following line.
-  perl -0777 -pe 's/^([=]+[ \t]*[^=\s].*?)\r?\n(?=[ \t]*\S)/$1\n\n/gm' -- "$file" > "$tmp"
+  perl -0777 -pe 's/^(=[ \t]*[^=\s].*?)\r?\n(?=[ \t]*\S)/$1\n\n/gm' -- "$file" > "$tmp"
+
 
   # Only overwrite the file if the content changed. This preserves existing final-newline behavior.
   if ! cmp -s -- "$file" "$tmp"; then

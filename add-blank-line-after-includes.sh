@@ -48,7 +48,7 @@ for file in "${files[@]}"; do
     fi
   fi
 
-  # Process file
+  # Process file. Ignore includes that are attribute file inclusions
   awk '
   {
     lines[NR] = $0
@@ -56,7 +56,10 @@ for file in "${files[@]}"; do
   END {
     for (i = 1; i <= NR; i++) {
       print lines[i]
-      if (lines[i] ~ /^include:/ && i < NR && lines[i+1] !~ /^[[:space:]]*$/) {
+      if (lines[i] ~ /^include:/ &&
+          lines[i] !~ /^include::_attributes/ &&
+          i < NR &&
+          lines[i+1] !~ /^[[:space:]]*$/) {
         print ""
       }
     }
